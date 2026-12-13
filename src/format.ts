@@ -1,5 +1,5 @@
-import { noValue } from './assert'
-import { fail } from './error'
+import { noValue } from './assert.js'
+import { fail } from './error.js'
 
 /**
  * Function to format strings by inserting values into placeholder locations.

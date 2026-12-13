@@ -1,5 +1,5 @@
-import { noValue } from './assert'
-import { defaultLocale } from './misc'
+import { noValue } from './assert.js'
+import { defaultLocale } from './misc.js'
 
 // this is an ugly hack to provide backwards compatibility
 // with some of my older utility functions that are very much

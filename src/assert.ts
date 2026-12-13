@@ -1,4 +1,4 @@
-import { UnknownFunction, Nothing } from './types'
+import { UnknownFunction, Nothing } from './types.js'
 
 /**
  * Determines if a value is a boolean

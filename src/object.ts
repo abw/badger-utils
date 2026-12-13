@@ -1,6 +1,6 @@
-import { selector, SelectSpec } from './select'
-import { splitHash } from './text'
-import { HashKeyFunction, HashSource, HashValueFunction, KeyFunction, ObjMapFunction, ValueFunction } from './types'
+import { selector, SelectSpec } from './select.js'
+import { splitHash } from './text.js'
+import { HashKeyFunction, HashSource, HashValueFunction, KeyFunction, ObjMapFunction, ValueFunction } from './types.js'
 
 export function hash(
   source: HashSource,

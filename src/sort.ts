@@ -1,7 +1,7 @@
-import { fail } from './error'
-import { splitList } from './text'
-import { StringIndexedObject } from './types'
-import { isArray, isFunction, isInteger, isNumber, isString } from './assert'
+import { fail } from './error.js'
+import { splitList } from './text.js'
+import { StringIndexedObject } from './types.js'
+import { isArray, isFunction, isInteger, isNumber, isString } from './assert.js'
 
 export type ObjectSortFunction = (a: StringIndexedObject, b: StringIndexedObject) => number
 export type FieldSelectFunction = (obj: StringIndexedObject) => unknown

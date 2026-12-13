@@ -1,6 +1,6 @@
-import { isArray, isFunction, isObject, isRegExp, isString } from './assert'
-import { fail } from './error'
-import { splitHash } from './text'
+import { isArray, isFunction, isObject, isRegExp, isString } from './assert.js'
+import { fail } from './error.js'
+import { splitHash } from './text.js'
 
 export type SelectFunction = (
   key: string,

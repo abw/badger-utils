@@ -1,6 +1,6 @@
-import { commas } from './numbers'
-import { isString, isArray, noValue, isObject, isFunction, hasValue } from './assert'
-import { StringIndexedObject, HashSource, ListSource } from './types'
+import { commas } from './numbers.js'
+import { isString, isArray, noValue, isObject, isFunction, hasValue } from './assert.js'
+import { StringIndexedObject, HashSource, ListSource } from './types.js'
 
 /**
  * Split a comma/whitespace delimited string into an Array
