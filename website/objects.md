@@ -256,6 +256,22 @@ extract(
 // => { a: 20, b: 40 }
 ```
 
+In TypeScript, `extract()` returns an `object` by default.  If you know
+more about the type of the values extracted then you can specify it as a
+type parameter.
+
+```ts
+const database = extract<Record<string, string>>(
+  process.env,
+  /^DATABASE_/,
+  { key: key => key.replace(/^DATABASE_/, '').toLowerCase() }
+)
+// => { username: 'badger', password: 's3cr3t' }
+```
+
+The type isn't checked against the values extracted, so it's up to you to
+make sure that it's correct.
+
 ## keys(object) {#keys}
 
 An alias for `Object.keys` which returns an array of the object's own

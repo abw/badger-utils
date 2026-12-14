@@ -156,3 +156,14 @@ test(
   }
 )
 
+
+test(
+  'extract() with a type parameter',
+  t => {
+    const object = { a: 10, b: 20, c: 30 }
+    const extracted = extract<Record<string, number>>(object, 'a b')
+    // this would fail type checking if extract() returned object
+    const total: number = (extracted.a ?? 0) + (extracted.b ?? 0)
+    t.is(total, 30)
+  }
+)

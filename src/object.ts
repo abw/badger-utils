@@ -70,12 +70,18 @@ export function objMap(
  * @param {boolean} [options.delete=false] - delete keys from source object
  * @param {Function} [options.key] - function to transform key
  * @param {Function} [options.value] - function to transform value
- * @return {Object} - new object with extracted values
+ * @return {Object} - new object with extracted values, typed as `T` which
+ * defaults to `object`
  * @example
  * extract(
  *   { a: 'alpha', b: 'bravo', c: 'charlie' },
  *   { a: true, b: true }
  * ) // => { a: 'alpha', b: 'bravo' }
+ * @example
+ * extract<Record<string, string>>(
+ *   process.env,
+ *   /^DATABASE_/
+ * ) // => { DATABASE_USER: 'badger', DATABASE_PASS: 's3cr3t' }
  * @example
  * extract(
  *   { a: 'alpha', b: 'bravo', c: 'charlie' },
@@ -97,7 +103,7 @@ export function objMap(
  *   key => key === 'a' || key === 'b'
  * ) // => { a: 'alpha', b: 'bravo' }
  */
-export const extract = (
+export const extract = <T extends object = object>(
   object: object,
   keys: SelectSpec,
   options: {
@@ -105,7 +111,7 @@ export const extract = (
     value?: ValueFunction,
     delete?: boolean
   } = { }
-): object => {
+): T => {
   let extract = { }
   const actions = { delete: false, ...options }
   const matcher = selector(keys)
@@ -131,7 +137,7 @@ export const extract = (
       }
     }
   )
-  return extract
+  return extract as T
 }
 export const objSubset = extract
 
