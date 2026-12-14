@@ -22,7 +22,9 @@ test(
   'currency(12345) with USD defaults',
   t => {
     setNumberDefaults({ locale: 'en-US', currency: 'USD' })
-    t.is(currency(12345), 'US$12,345.00')
+    // Depending on the version of Node and its ICU data, the US dollar
+    // sign may or may not have a US prefix, e.g. 'US$12,345.00'
+    t.is(currency(12345).replace(/^US\$/, '$'), '$12,345.00')
   }
 )
 
