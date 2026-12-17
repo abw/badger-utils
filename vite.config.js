@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
-import tsconfigPaths from 'vite-tsconfig-paths'
+import aliases from './aliases.js'
 
 export default defineConfig({
+  resolve: {
+    alias: aliases
+  },
   plugins: [
-    tsconfigPaths(),
     dts({
       exclude: [
         'test',
